@@ -2,7 +2,7 @@
 
 - [ ] **Cleared** (ticked by the run once the reply below is in and the secret/policy is confirmed by a dry-run of `publish.yml`)
 
-**Time:** 10–15 minutes · **What you'll reply with:** `gate 03 done — publisher <id> — trusted publishing` or `gate 03 done — publisher <id> — classic token` · **Never paste a token into chat**
+**Time:** 10–15 minutes · **What you'll reply with:** `gate 03 done — publisher <id> — trusted publishing` · **No token or secret is involved**
 
 ## What this is
 
@@ -26,25 +26,19 @@ Everything after this (the listing, the "Buy Pro" link, the go-live gate) needs 
 
 ## Step C — Let GitHub Actions publish (5–10 minutes)
 
-The Marketplace is retiring the old personal access tokens on **1 December 2026** and replacing them with "trusted publishing", where the Marketplace trusts the GitHub repository directly. The portal may or may not show that option yet — do whichever applies:
+This uses "trusted publishing": the Marketplace trusts the GitHub repository directly, so there is no token to create or store. (The older token route that used to be described here was removed on 23 December 2026, because those tokens are being retired.)
 
-**If the publisher page shows "Trusted publishing" (or "Trusted publishers" / "OIDC"):**
-1. Open it, click **Add**, choose **GitHub**.
+1. On the publisher page, open **Trusted publishing** (it may be worded "Trusted publishers" or "Trusted publishing policies"), and add a policy for **GitHub**.
 2. Repository owner `SnapFrameCSV`, repository `snapframe`, workflow file `publish.yml`, environment blank. Save.
-3. Reply with **trusted publishing**. No secret is involved at all.
+3. Open **https://github.com/SnapFrameCSV/snapframe/settings/variables/actions** → **New repository variable** → Name `VSCE_TRUSTED_PUBLISHING` → Value `true` → **Add variable**. This is an on/off setting, not a secret. It tells the publish workflow to use trusted publishing.
 
-**Otherwise (classic token):**
-1. Open **https://dev.azure.com** → click the profile icon (top right) → **Personal access tokens** → **New Token**.
-2. Name `snapframe-publish`; **Organization: All accessible organizations**; **Expiration: custom, 30 November 2026** (the retirement date); **Scopes: Custom defined → show all scopes → Marketplace → tick "Manage"** and nothing else. Create.
-3. Copy the token **once** — it is shown only now. Do not paste it anywhere except the next step.
-4. Open **https://github.com/SnapFrameCSV/snapframe/settings/secrets/actions** → **New repository secret** → Name `VSCE_PAT` → Value: paste the token → **Add secret**. GitHub hides it from everyone, including me, from this point on.
-5. Reply with **classic token**. Before 30 November 2026 the weekly report will remind you to switch to trusted publishing (by then the portal will have it).
+**If you can't find trusted publishing on the publisher page:** stop there and reply `gate 03 — publisher <id> — no trusted publishing option`. Don't create a token.
 
 ## Step D — Reply
 
 > gate 03 done — publisher `snapframe` — trusted publishing
 
-(or `classic token`, and the publisher ID you actually got.)
+(with the publisher ID you actually got.)
 
 ## What happens next
 

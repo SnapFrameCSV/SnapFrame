@@ -8,7 +8,7 @@ Every third-party component used by Snapframe, with its licence and whether comm
 | esbuild | 0.28.2 | MIT | Yes | Dev only: bundles `extension/src` to `dist/extension.js`. Not bundled. | 2026-09-11 |
 | @types/vscode | 1.137.0 | MIT | Yes | Dev only: VS Code API typings. Not bundled. | 2026-09-11 |
 | @types/node | 22.20.2 | MIT | Yes | Dev only: Node typings for scripts and tests. Not bundled. | 2026-09-11 |
-| @vscode/vsce | 3.9.2 | MIT | Yes | Dev only: packages the `.vsix` in CI. Not bundled. | 2026-09-11 |
+| @vscode/vsce | 4.1.1 | MIT | Yes | Dev only: packages and publishes the `.vsix` in CI. Not bundled. | 2026-12-23 |
 | playwright | 1.63.0 | Apache-2.0 | Yes | Dev only: drives headless Chromium in the golden-image/webview test suite. Not bundled. | 2026-09-11 |
 | jsqr | 1.4.0 | Apache-2.0 | Yes | Dev only: independent QR *decoder* used by `qr.test.ts` to prove the in-house encoder's output scans. Not bundled (the encoder itself is `extension/src/frame/qr.ts`, no dependency). | 2026-09-11 |
 | cloudflare/wrangler-action (installs `wrangler`) | v3 | MIT OR Apache-2.0 | Yes | CI only: `deploy-worker.yml` deploys `worker/` with it. Not part of any shipped artifact; the Worker itself has zero dependencies. | 2026-09-11 |
